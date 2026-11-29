@@ -12,9 +12,10 @@ A 3x3x3 Rubik's Cube solver: reads each scrambled cube's facelet string from
 half-turn metric.
 
 The solver is Herbert Kociemba's two-phase algorithm (cubejs 1.3.2 port, MIT —
-see NOTICE), driven with a shortest-first cap search: for each cube it tries
-increasing solution lengths and keeps the shortest solution each cube allows
-within the run's budget. Every cube is answered.
+see NOTICE), driven shortest-first: for each cube one search raises its
+phase-1 depth and closes each phase-1 solution with phase 2, keeping the
+shortest solution it finds inside a fixed node budget (a node count, never the
+clock, so the answers are reproducible byte for byte). Every cube is answered.
 
 ## Run
 
