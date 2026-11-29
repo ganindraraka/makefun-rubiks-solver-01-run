@@ -199,6 +199,10 @@ const NEXT1 = Array.from({ length: 7 }, (_, last) => {
 });
 const NEXT2 = Array.from({ length: 7 }, (_, last) => Int8Array.from(MOVES2.filter((m) => last === 6 || (((m / 3) | 0) !== last && ((m / 3) | 0) !== last - 3))));
 
+/** The same two lists in the other order, for a second pass that meets other solutions first. */
+const NEXT1R = NEXT1.map((a) => Int8Array.from(Array.from(a).reverse()));
+const NEXT2R = NEXT2.map((a) => Int8Array.from(Array.from(a).reverse()));
+
 const T = {};
 
 function moveTable(corners, coord, size) {
@@ -301,7 +305,7 @@ export function initTables() {
  * cubejs's solve does); otherwise it goes on for shorter ones until `nodes` are spent. {moves, nodes}; moves null when
  * none fits maxLength.
  */
-export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } = {}) {
+export function solve(cube, { maxLength = 22, nodes = Infinity, first = false, reverse = false } = {}) {
   initTables();
   const flip0 = COORD.flip.get(cube);
   const twist0 = COORD.twist.get(cube);
@@ -322,6 +326,9 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
   const dist2 = (urtodf, urftodlf, frtobr, parity) =>
     Math.max(T.sliceURtoDFParity[(N_SLICE2 * urtodf + frtobr) * 2 + parity], T.sliceURFtoDLFParity[(N_SLICE2 * urftodlf + frtobr) * 2 + parity]);
 
+  const next1 = reverse ? NEXT1R : NEXT1;
+  const next2 = reverse ? NEXT2R : NEXT2;
+
   function phase2(depth, togo, urtodf, urftodlf, frtobr, parity, last) {
     if (++spent > nodes) {
       stop = true;
@@ -329,7 +336,7 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
     }
     if (togo === 0) return dist2(urtodf, urftodlf, frtobr, parity) === 0;
     if (dist2(urtodf, urftodlf, frtobr, parity) > togo) return false;
-    const next = NEXT2[last];
+    const next = next2[last];
     for (let k = 0; k < next.length; k++) {
       const m = next[k];
       path[depth] = m;
@@ -377,7 +384,7 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
       return;
     }
     if (dist1(flip, twist, slice) > togo) return;
-    const next = NEXT1[last];
+    const next = next1[last];
     for (let k = 0; k < next.length; k++) {
       const m = next[k];
       path[depth] = m;
