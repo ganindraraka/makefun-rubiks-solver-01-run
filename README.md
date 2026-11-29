@@ -1,6 +1,10 @@
 # make.fun — Rubik's Cube Solver
 
-Entry for the make.fun competition **rubiks-cube-solver-01-run-20261129**.
+[![make.fun competition](https://make.fun/badge/rubiks-cube-solver-01-run-20261129.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+[![rank](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/ganindraraka/makefun-rubiks-solver-01-run/rank.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+[![reward](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/ganindraraka/makefun-rubiks-solver-01-run/reward.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+
+Entry for the make.fun competition **[rubiks-cube-solver-01-run-20261129](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)**.
 
 A 3x3x3 Rubik's Cube solver: reads each scrambled cube's facelet string from
 `$MAKEFUN_INPUT_DIR/<id>/cube.txt` and writes a move string that solves it to
